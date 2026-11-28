@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var html = "";
 
   html += '<nav><div class="nav-inner">';
-  html += '<span class="nav-logo" onclick=changeTheme();>thurainhtetko<span class="accent">_</span></span>';
+  html += '<span class="nav-logo cursor-pointer" onclick=goToHero();>thurainhtetko<span class="accent">_</span></span>';
   html += '<div class="nav-links">';
   html += '<button class="nav-btn" data-target="work">work</button>';
   html += '<button class="nav-btn" data-target="stack">stack</button>';
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
   html += "</button>";
   html += "</div></nav>";
 
-  html += '<section class="hero">';
+  html += '<section id="hero" class="hero">';
   html += '<div class="hero-grid">';
   html += '<div class="hero-left">';
   html += '<p class="tagline">[software engineer]</p>';
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
   html += '<div class="hero-bio">';
   html +=
     "<p>I build scalable mobile and web applications and occasional games. Based in Mandalay, Myanmar.</p>";
-  html += '<a href="./cv.pdf" target="_blank" class="cv-btn">' + downloadSvg + "Download CV</a>";
+  html += '<a href="./cv.pdf" target="_blank" class="cv-btn">' + downloadSvg + "View CV</a>";
   html += "</div></div>";
   html += '<div class="hero-right">';
   html += getDoodleImg("sitting-reading", "illustrated figure sitting and reading", "doodle");
@@ -214,9 +214,10 @@ document.addEventListener("DOMContentLoaded", function () {
     navToggle.classList.remove("open");
     navToggle.setAttribute("aria-expanded", "false");
   }
-  function changeTheme(){
-
-  }
+  window.goToHero = function() {
+    const targetElement = document.getElementById("hero");
+    targetElement.scrollIntoView({ behavior: "smooth" });
+  };
   navToggle.addEventListener("click", function () {
     var isOpen = navLinks.classList.toggle("open");
     navToggle.classList.toggle("open", isOpen);
